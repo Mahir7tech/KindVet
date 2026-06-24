@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Razorpay Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <h2>Complete Payment</h2>
+
+
+<script>
+var options = {
+    "key": "{{ key }}",
+    "amount": "{{ amount }}",
+    "currency": "INR",
+    "name": "Pet Care",
+    "description": "Appointment Payment",
+    "order_id": "{{ razorpay_order_id }}",
+    "handler": function (response){
+        window.location.href = "/payment_success?order_id=" + response.razorpay_order_id;
+    }
+};
+
+var rzp = new Razorpay(options);
+rzp.open();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+{% extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+<main>
+
+    <!-- page-title-area start -->
+    <div class="page-title-area">
+        <div class="breadcrumb-wrapper" data-background="../static/img/page-title/page-title-bg.jpg">
+            <div class="container">
+                <div class="breadcrumb-content text-lg-start text-center">
+                    <h2 class="breadcrumb-title">Schedule</h2>
+                    <ul class="breadcumb-menu">
+                        <li><a href="/index_4">Home</a></li>
+                        <li><a href="/Schedule">Schedule</a></li>
+                    </ul>
+                    <img class="breadcumb-img-shape" src="../static/img/page-title/page-title-img.png" alt="Media">
+                </div>
+            </div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </div>
+    <!-- page-title-area end -->
+
+
+    <!-- contact-section end -->
+    <section class="contact-section pt-140 pt-lg-100">
+        <div class="container">
+            <div class="contact-border-wrapper-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="contact-img-box text-lg-start text-center ps-xxl-5 ms-xxl-4">
+                            <div class="title-two mb-40 mt-30 pe-xxl-5">
+                                <h2 class="title">Let’s Create a Schedule</h2>
+                            </div>
+                            <div class="text-center">
+                                <img class="img-fluid" src="../static/img/shape/shape-20.png" alt="shape">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="contact-form-wrapper-2">
+                            <form class="contact-form form-2" action="schdata" enctype="multipart/form-data"
+                                method="post">
+                                {% csrf_token %}
+                                <div class="input-wrapper">
+                                    <label class="label">👨‍⚕️ Doctor Name</label>
+                                    <input type="text" class="input" name="name" value="{{ schreglog.0.r_name }}"
+                                        readonly>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <label class="label">📅 Select Day</label>
+                                    <select name="day" class="input" style="width: 100%; padding: 10px;" required>
+                                        <option value="" disabled selected>-- Choose a Day --</option>
+                                        <option value="Monday">Monday</option>
+                                        <option value="Tuesday">Tuesday</option>
+                                        <option value="Wednesday">Wednesday</option>
+                                        <option value="Thursday">Thursday</option>
+                                        <option value="Friday">Friday</option>
+                                        <option value="Saturday">Saturday</option>
+                                        <option value="Sunday">Sunday</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="input-wrapper">
+                                    <label class="label">📅 Select Date</label>
+                                    <input type="date" class="input" placeholder="Day Name" name="date" required>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <label class="label">🕒 Start Time</label>
+                                    <input type="time" class="input" name="start_time" required>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <label class="label">🕒 End Time</label>
+                                    <input type="time" class="input" name="end_time" required>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <label class="label">💡 Status</label>
+                                    <select name="status" class="input" style="width: 100%; padding: 10px;" required>
+                                        <option value="available">AVAILABLE</option>
+                                        <option value="not available">NOT AVAILABLE</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="submit-btn w-100 text-center"
+                                    style="margin-top: 20px;">Create a Schedule</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </section>
+    <!-- contact-section end -->
+
+</main>
+
+{%endblock%}

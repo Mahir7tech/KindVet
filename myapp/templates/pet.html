@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+    /* Internal CSS matching your PetZo UI */
+    .pet-form-container {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.05);
+        border: 2px solid #f0f0f0;
+    }
+
+    .input-wrapper {
+        margin-bottom: 20px;
+    }
+
+    .input-wrapper label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select,
+    .input-wrapper textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .input-wrapper input:focus {
+        border-color: #ff8a3d;
+        background-color: #fff;
+    }
+
+    /* Read-only styling for owner name */
+    .input-wrapper input[readonly] {
+        background-color: #eeeeee;
+        cursor: not-allowed;
+        color: #777;
+    }
+
+    .submit-btn {
+        background-color: #ff8a3d;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background-color: #e6762d;
+        transform: translateY(-2px);
+    }
+</style>
+
+<main>
+    <!-- page-title-area start -->
+    <div class="page-title-area">
+        <div class="breadcrumb-wrapper" data-background="../static/img/page-title/page-title-bg.jpg">
+            <div class="container">
+                <div class="breadcrumb-content text-lg-start text-center">
+                    <h2 class="breadcrumb-title">Add Pet Details</h2>
+                    <ul class="breadcumb-menu">
+                        <li><a href="index_4">Home</a></li>
+                        <li><a href="pet">Pet</a></li>
+                    </ul>
+                    <img class="breadcumb-img-shape" src="../static/img/page-title/page-title-img.png" alt="Media">
+                </div>
+            </div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </div>
+    <!-- page-title-area end -->
+
+
+    <section class="pet-registration-section pt-100 pb-100">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="section-title mb-40">
+                        <h2 class="title" style="font-size: 45px; font-weight: 700;">Owner Name &<br>Pet Information.
+                        </h2>
+                        <img src="../static/img/shape/shape-20.png" class="img-fluid mt-4" alt="shape">
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="pet-form-container">
+                        <form action="petdata" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="input-wrapper">
+                                <label>Owner Name</label>
+                                <input type="text" name="owner_display" value="{{ ownerlogreg.0.r_name }}" readonly>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="input-wrapper">
+                                        <label>Pet Name</label>
+                                        <input type="text" name="name" placeholder="Enter Pet Name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-wrapper">
+                                        <label>Pet Type</label>
+                                        <input type="text" name="type" placeholder="e.g. Dog, Cat, Husky" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="input-wrapper">
+                                        <label>Gender</label>
+                                        <select name="gen" required>
+                                            <option value="MALE">MALE</option>
+                                            <option value="FEMALE">FEMALE</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-wrapper">
+                                        <label>Weight (kg)</label>
+                                        <input type="number" step="0.1" name="weight" placeholder="0.0" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <label>Current Status</label>
+                                <input type="text" name="status" placeholder="e.g. Healthy / Under Treatment / etc."
+                                    required>
+                            </div>
+
+                            <div class="input-wrapper">
+                                <label>Upload Pet Photo</label>
+                                <input type="file" name="img" accept="image/*" id="imgInput" required>
+                                <small id="file-chosen" style="color: #888;">No file chosen</small>
+                            </div>
+
+                            <button type="submit" class="submit-btn w-100">Save Pet Details</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    // JS to show file name after selection
+    const imgInput = document.getElementById('imgInput');
+    const fileChosen = document.getElementById('file-chosen');
+
+    imgInput.addEventListener('change', function () {
+        fileChosen.textContent = this.files[0].name;
+        fileChosen.style.color = "#ff8a3d";
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+    /* Star Rating CSS */
+    .rating-wrapper {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .rating-wrapper input {
+        display: none;
+    }
+
+    .rating-wrapper label {
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8e8e8'%3E%3Cpath d='M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        transition: 0.3s;
+    }
+
+    /* Jyare user hover kare ke select kare tyare star orange thase */
+    .rating-wrapper input:checked~label,
+    .rating-wrapper input:hover~label,
+    .rating-wrapper label:hover~label {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff8a3d'%3E%3Cpath d='M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E");
+    }
+
+    /* Premium Form Styling */
+    .feedback-form-container {
+        background: #ffffff;
+        padding: 50px;
+        border-radius: 25px;
+        box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.08);
+        border: 1px solid #f0f0f0;
+    }
+
+    .input-wrapper label {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: 700;
+        color: #333;
+        font-size: 16px;
+    }
+
+    .input-wrapper textarea,
+    .input-wrapper select,
+    .input-wrapper input {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #e8e8e8;
+        border-radius: 12px;
+        background-color: #fcfcfc;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .input-wrapper textarea:focus {
+        border-color: #ff8a3d;
+        outline: none;
+        background-color: #fff;
+    }
+
+    .submit-btn {
+        background: #ff8a3d;
+        color: #fff;
+        border: none;
+        padding: 20px;
+        width: 100%;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.4s;
+        text-transform: uppercase;
+        box-shadow: 0 10px 20px rgba(255, 138, 61, 0.3);
+    }
+
+    .submit-btn:hover {
+        background: #2b2b2b;
+        transform: translateY(-5px);
+    }
+</style>
+
+<main>
+
+    <!-- page-title-area start -->
+    <div class="page-title-area">
+        <div class="breadcrumb-wrapper" data-background="../static/img/page-title/page-title-bg.jpg">
+            <div class="container">
+                <div class="breadcrumb-content text-lg-start text-center">
+                    <h2 class="breadcrumb-title">Feedback</h2>
+                    <ul class="breadcumb-menu">
+                        <li><a href="/index_4">Home</a></li>
+                        <li><a href="/feedback">Feedback</a></li>
+                    </ul>
+                    <img class="breadcumb-img-shape" src="../static/img/page-title/page-title-img.png" alt="Media">
+                </div>
+            </div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </div>
+    <!-- page-title-area end -->
+
+    <section class="feedback-section pt-120 pb-120" style="background-color: #fbfbfb;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="feedback-form-container text-center">
+                        <h2 style="font-weight: 800; margin-bottom: 10px;">How was your experience?</h2>
+                        <p style="margin-bottom: 40px; color: #777;">Your feedback helps us provide better care for your
+                            pets.</p>
+
+                        <form action="/feedbackdata/" method="post">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="user" value="{{ request.session.user_id }}">
+
+                            <div class="text-start">
+                                <div class="input-wrapper">
+                                    <label>Select Doctor/Appointment</label>
+                                    <select name="f_doc" required>
+                                        <option value="" disabled selected>-- Choose Doctor --</option>
+                                        {% for app in appointments %}
+                                        <option value="{{ app.id }}">
+                                             {{ app.a_sch.s_dct_id.r_name }} - {{ app.a_sch.s_date }} ({{ app.a_check}})
+                                        </option>
+
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <label>Rating</label>
+                                    <div class="rating-wrapper">
+                                        <input type="radio" id="star5" name="rat" value="5" required /><label
+                                            for="star5"></label>
+                                        <input type="radio" id="star4" name="rat" value="4" /><label
+                                            for="star4"></label>
+                                        <input type="radio" id="star3" name="rat" value="3" /><label
+                                            for="star3"></label>
+                                        <input type="radio" id="star2" name="rat" value="2" /><label
+                                            for="star2"></label>
+                                        <input type="radio" id="star1" name="rat" value="1" /><label
+                                            for="star1"></label>
+                                    </div>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <label>Your Comment</label>
+                                    <textarea name="com" rows="5" placeholder="Write your experience here..."
+                                        required></textarea>
+                                </div>
+
+                                <button type="submit" class="submit-btn">Submit Feedback</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

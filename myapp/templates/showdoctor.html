@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+    .doctor-profile-area {
+        background: linear-gradient(135deg, #f0f9ff, #f8fafc);
+        padding: 60px 0;
+        min-height: 100vh;
+    }
+
+    .doc-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, .05);
+        position: sticky;
+        top: 20px;
+    }
+
+    .doc-img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #e0f2fe;
+    }
+
+    .info-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #0ea5e9;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 12px;
+    }
+
+    .schedule-card {
+        background: white;
+        border-radius: 15px;
+        border-left: 5px solid #0ea5e9;
+        transition: .3s;
+    }
+
+    .schedule-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, .05);
+    }
+
+    .status-badge {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 50px;
+    }
+
+    .available {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .not-available {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .expired {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .fee-tag {
+        background: #f0f9ff;
+        color: #0369a1;
+        padding: 5px 15px;
+        border-radius: 10px;
+        font-weight: 800;
+    }
+</style>
+
+<section class="doctor-profile-area">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- DOCTOR CARD -->
+            <div class="col-lg-4">
+                <div class="doc-card text-center">
+
+                    {% if dprofile %}
+                    <img src="{{ dprofile.d_img.url }}" class="doc-img mb-3">
+
+                    <h3 class="fw-bold mb-1">{{ dprofile.d_name.r_name }}</h3>
+                    <p class="text-primary fw-bold small mb-3">{{ dprofile.d_type }}</p>
+
+                    <div class="fee-tag mb-4">Consultation Fee: ₹{{ dprofile.d_fee }}</div>
+
+                    <div class="text-start border-top pt-4">
+
+                        <div class="info-label">Timings</div>
+                        <div class="info-value">{{ dprofile.d_s_time }} - {{ dprofile.d_e_time }}</div>
+
+                        <div class="info-label">Address</div>
+                        <div class="info-value small">
+                            {{ dprofile.d_add }} , {{ dprofile.d_loc.l_add }}
+                        </div>
+
+                        <div class="info-label">Location</div>
+                        <div class="info-value">
+                            {{ dprofile.d_loc.l_city }} , {{ dprofile.d_loc.l_stat }} - {{ dprofile.d_loc.l_pin }}
+                        </div>
+
+
+                        <div class="info-label">About</div>
+                        <p class="small text-muted">{{ dprofile.d_desc }}</p>
+
+                    </div>
+
+                    {% else %}
+                    <p class="text-danger">Doctor Profile Not Found</p>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <!-- SCHEDULE -->
+            <div class="col-lg-8">
+
+                <h4 class="fw-bold mb-4">📅 Doctor Schedules</h4>
+
+                <div class="row" id="schedule-container">
+
+                    {% for s in d_schedule %}
+                    <div class="col-12 mb-3">
+
+                        <div class="schedule-card p-3 shadow-sm d-flex justify-content-between align-items-center schedule-item"
+                            data-date="{{ s.s_date|date:'Y-m-d' }}">
+
+                            <div>
+                                <h6 class="mb-1 fw-bold">{{ s.s_date }} ({{ s.s_day }})</h6>
+                                <span class="text-muted small">
+                                    <i class="far fa-clock"></i>
+                                    {{ s.s_s_time }} to {{ s.s_e_time }}
+                                </span>
+                            </div>
+
+                            <div class="text-end">
+                                <span
+                                    class="status-badge {% if s.s_stat == 'available' %}available{% else %}not-available{% endif %} status-text">
+                                    {{ s.s_stat|upper }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    {% empty %}
+                    <div class="text-center p-5">
+                        <p class="text-muted">No schedules found.</p>
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-4">💬 Patient Feedbacks</h4>
+
+                    <div class="row">
+                        {% for f in feedbacks %}
+                        <div class="col-md-6 mb-3">
+                            <div class="p-3 shadow-sm border-0 card h-100" style="border-radius: 15px;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="fw-bold mb-0">{{ f.f_user.r_name }}</h6>
+                                    <span class="badge bg-warning text-dark">
+                                        {{ f.f_rat }} ⭐
+                                    </span>
+                                </div>
+                                <p class="text-muted small mb-1">
+                                    <i class="far fa-calendar-alt"></i> {{ f.f_cre|date:"d M, Y" }}
+                                </p>
+                                <p class="mb-0" style="font-style: italic; color: #555;">
+                                    "{{ f.f_com }}"
+                                </p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="col-12 text-center p-4">
+                            <p class="text-muted">No feedbacks yet.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        document.querySelectorAll(".schedule-item").forEach(item => {
+
+            const sDate = new Date(item.getAttribute("data-date"));
+            const badge = item.querySelector(".status-text");
+
+            if (sDate < today) {
+
+                badge.innerText = "EXPIRED";
+                badge.className = "status-badge expired";
+
+                item.style.opacity = "0.6";
+                item.style.borderLeftColor = "#ef4444";
+
+            }
+
+        });
+
+    });
+</script>
+
+{% endblock %}

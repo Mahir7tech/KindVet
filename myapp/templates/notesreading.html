@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+    /* Modal Styling */
+    .modal-content {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+        background: #f8f9fa;
+        border-radius: 20px 20px 0 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .note-full-img {
+        width: 100%;
+        border-radius: 15px;
+        object-fit: cover;
+        max-height: 350px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .note-details-content {
+        line-height: 1.8;
+        color: #444;
+        font-size: 16px;
+    }
+
+    .more-btn {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        color: #007bff;
+        font-weight: 600;
+    }
+
+    .blog-meta i {
+        color: #ff6b6b;
+        /* Icon color */
+        margin-right: 5px;
+    }
+</style>
+
+<main>
+    <div class="page-title-area">
+        <div class="breadcrumb-wrapper" data-background="../static/img/page-title/page-title-bg.jpg">
+            <div class="container">
+                <div class="breadcrumb-content text-lg-start text-center">
+                    <h2 class="breadcrumb-title">Health Care Notes</h2>
+                    <ul class="breadcumb-menu">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="#">Health Care Notes</a></li>
+                    </ul>
+                    <img class="breadcumb-img-shape" src="../static/img/page-title/page-title-img.png" alt="Media">
+                </div>
+            </div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </div>
+    <section class="blog-section pt-140 pb-95 pb-lg-55 pt-lg-100">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+
+                {% for note in noteread %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="blog-two wow fadeInUp" data-wow-delay=".2s">
+                        <div class="blog-thumb">
+                            <span class="blog-tag">Health Note</span>
+                            <img src="{{ note.h_img.url }}" alt="{{ note.h_title }}"
+                                style="height: 250px; width: 100%; object-fit: cover;">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <a><i class="fas fa-user-md"></i> {{ note.h_d_id.r_name }}</a>
+                                <span class="divider"></span>
+                                <a><i class="far fa-calendar-alt"></i> {{ note.h_crea|date:"M d, Y" }}</a>
+                            </div>
+                            <h3 class="blog-title"><a>{{ note.h_title }}</a></h3>
+
+                            <button type="button" class="more-btn" data-bs-toggle="modal"
+                                data-bs-target="#noteModal{{ note.id }}">
+                                Read more <span class="btn-icon">
+                                    <img src="../static/img/icon/arrow-6.svg" alt="arrow">
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="noteModal{{ note.id }}" tabindex="-1"
+                    aria-labelledby="noteModalLabel{{ note.id }}" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title fw-bold" id="noteModalLabel{{ note.id }}">{{ note.h_title }}</h4>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body p-4">
+                                <div class="row">
+                                    <div class="col-lg-12 mb-4 text-center">
+                                        <img src="{{ note.h_img.url }}" class="note-full-img" alt="{{ note.h_title }}">
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="badge bg-light text-dark p-2">
+                                                <i class="fas fa-user-md text-primary"></i> Doctor: {{ note.h_d_id.r_name }}
+                                            </span>
+                                            <span class="text-muted small">
+                                                <i class="far fa-clock"></i> Posted on: {{ note.h_crea }}
+                                            </span>
+                                        </div>
+                                        <hr>
+                                        <div class="note-details-content">
+                                            <h5 class="fw-bold mb-3">Description:</h5>
+                                            <p>{{ note.h_note|linebreaks }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-0">
+                                <button type="button" class="btn btn-secondary shadow-sm px-4" data-bs-dismiss="modal"
+                                    style="border-radius: 8px;">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <div class="alert alert-info">No health care notes available at the moment.</div>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+    <section class="theme-bg cta-section position-relative z-1 pt-100 pb-40">
+        <img class="shape-1 position-absolute top-0 start-0" src="../static/img/shape/bg-shape-10.png" alt="shape">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="title-two text-lg-start text-center mb-30">
+                        <h2 class="title">Questions? We’re always here to assist.</h2>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="right-btn text-lg-end text-center mb-30">
+                        <a href="/contact" class="ht-btn style-17">contact us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock %}

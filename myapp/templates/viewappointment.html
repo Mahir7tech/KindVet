@@ -1,0 +1,170 @@
+{% extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+<div class="container mt-5 mb-5">
+    <h2 class="mb-4 text-center">Patient & Pet Appointments</h2>
+
+    <div class="card shadow border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Owner Name</th>
+                        <th>Pet Details</th>
+                        <th>Date & Time</th>
+                        <th>Purpose</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in appointments %}
+                    <tr>
+                        <td>{{ app.a_user.r_name }}</td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-info text-white" data-bs-toggle="modal"
+                                data-bs-target="#petModal{{ app.id }}">
+                                <i class="fa fa-paw"></i> View Details
+                            </button>
+                        </td>
+                        <td>{{ app.a_sch.s_date }} <br> <small>{{ app.slot_start|time:"h:i A" }}</small></td>
+                        <td>{{ app.a_check }}</td>
+                        <td>
+                            <span class="badge {% if app.a_sta == 'pending' %}bg-warning{% else %}bg-success{% endif %}">
+                                {{ app.a_sta|upper }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if app.a_sta == 'pending' %}
+                            <a href="{% url 'mark_as_completed' app.id %}" class="btn btn-sm btn-success">Complete</a>
+                            {% else %}
+                            <span class="text-success"><i class="fa fa-check-double"></i> Done</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="petModal{{ app.id }}" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content" style="border-radius: 15px;">
+                                <div class="modal-header bg-primary text-white">
+                                    <h5 class="modal-title">
+                                        <i class="fa fa-user-circle me-2"></i>
+                                        Appointment Details — {{ app.a_user.r_name }}
+                                    </h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+
+                                    <!-- Owner / User Details -->
+                                    <h6 class="text-muted text-uppercase mb-3" style="letter-spacing: 0.05em; font-size: 12px;">
+                                        <i class="fa fa-user me-1"></i> Owner Information
+                                    </h6>
+                                    <div class="row g-2 mb-4">
+                                        <div class="col-6 col-md-4">
+                                            <div class="bg-light rounded p-2">
+                                                <div class="text-muted" style="font-size: 11px;">Name</div>
+                                                <div class="fw-bold">{{ app.a_user.r_name }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="bg-light rounded p-2">
+                                                <div class="text-muted" style="font-size: 11px;">Email</div>
+                                                <div class="fw-bold" style="font-size: 13px;">{{ app.a_user.r_email }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="bg-light rounded p-2">
+                                                <div class="text-muted" style="font-size: 11px;">Address</div>
+                                                <div class="fw-bold">
+                                                    {% if app.user_profile %}
+                                                        {{ app.user_profile.u_add }}
+                                                    {% else %}
+                                                        N/A
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="bg-light rounded p-2">
+                                                <div class="text-muted" style="font-size: 11px;">Purpose</div>
+                                                <div class="fw-bold">{{ app.a_check }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="bg-light rounded p-2">
+                                                <div class="text-muted" style="font-size: 11px;">Date</div>
+                                                <div class="fw-bold">{{ app.a_sch.s_date }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="bg-light rounded p-2">
+                                                <div class="text-muted" style="font-size: 11px;">Time</div>
+                                                <div class="fw-bold">{{ app.slot_start|time:"h:i A" }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-4">
+                                            <div class="bg-light rounded p-2">
+                                                <div class="text-muted" style="font-size: 11px;">Status</div>
+                                                <div>
+                                                    <span class="badge {% if app.a_sta == 'pending' %}bg-warning{% else %}bg-success{% endif %}">
+                                                        {{ app.a_sta|upper }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+
+                                    <!-- Pet Details -->
+                                    <h6 class="text-muted text-uppercase mb-3" style="letter-spacing: 0.05em; font-size: 12px;">
+                                        <i class="fa fa-paw me-1"></i> Pet Details
+                                    </h6>
+
+                                    {% if app.user_pets %}
+                                        {% for pet in app.user_pets %}
+                                        <div class="d-flex align-items-center gap-3 border rounded p-3 mb-3">
+                                            <img src="{{ pet.p_img.url }}" alt="{{ pet.p_name }}"
+                                                class="rounded-circle"
+                                                style="width: 70px; height: 70px; object-fit: cover; border: 2px solid #dee2e6; flex-shrink: 0;">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1 text-primary">{{ pet.p_name }}</h6>
+                                                <div class="row g-1">
+                                                    <div class="col-6" style="font-size: 13px;">
+                                                        <span class="text-muted">Type:</span> {{ pet.p_type }}
+                                                    </div>
+                                                    <div class="col-6" style="font-size: 13px;">
+                                                        <span class="text-muted">Gender:</span> {{ pet.p_gen }}
+                                                    </div>
+                                                    <div class="col-6" style="font-size: 13px;">
+                                                        <span class="text-muted">Weight:</span> {{ pet.p_weight }} kg
+                                                    </div>
+                                                    <div class="col-6" style="font-size: 13px;">
+                                                        <span class="text-muted">Status:</span>
+                                                        <span class="text-success fw-bold">{{ pet.p_status }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        <p class="text-muted text-center py-3">No pet details found for this user.</p>
+                                    {% endif %}
+
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

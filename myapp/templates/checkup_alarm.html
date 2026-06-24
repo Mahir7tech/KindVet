@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<main>
+
+    <div class="page-title-area">
+        <div class="breadcrumb-wrapper" data-background="../static/img/page-title/page-title-bg.jpg">
+            <div class="container">
+                <div class="breadcrumb-content text-lg-start text-center">
+                    <h2 class="breadcrumb-title">Set Checkup Alarms</h2>
+                    <ul class="breadcumb-menu">
+                        <li><a href="/index_4">Home</a></li>
+                        <li><a href="#">Alarms</a></li>
+                    </ul>
+                    <img class="breadcumb-img-shape" src="../static/img/page-title/page-title-img.png" alt="Media">
+                </div>
+            </div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </div>
+
+    <section>
+        <div class="container pt-80 pb-120">
+
+            {% if messages %}
+            {% for msg in messages %}
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>{{ msg }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <div class="row g-4">
+
+                <!-- ===== LEFT: ADD FORM ===== -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-lg p-4 sticky-top" style="border-radius:20px; top:100px;">
+
+                        <h4 class="fw-bold mb-4 text-primary">
+                            <i class="bi bi-bell-fill me-2"></i>Set New Alarm
+                        </h4>
+
+                        <form method="POST" action="{% url 'add_alarm' %}">
+                            {% csrf_token %}
+
+                            <!-- Select User -->
+                            <div class="mb-3">
+                                <label class="fw-bold small text-muted text-uppercase mb-1">Select User</label>
+                                <select name="c_user" id="userSelect" class="form-select" required>
+                                    <option value="" disabled selected>-- Select User --</option>
+                                    {% for u in users %}
+                                    <option value="{{ u.id }}">{{ u.r_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <!-- Select Pet (JS thi filter thase) -->
+                            <div class="mb-3">
+                                <label class="fw-bold small text-muted text-uppercase mb-1">Select Pet</label>
+                                <select name="c_pet" id="petSelect" class="form-select" required>
+                                    <option value="" disabled selected>-- Pehla User Select Karo --</option>
+                                </select>
+                            </div>
+
+                            <!-- Checkup Type -->
+                            <div class="mb-3">
+                                <label class="fw-bold small text-muted text-uppercase mb-1">Checkup Type</label>
+                                <input type="text" name="c_chk" class="form-control"
+                                    placeholder="e.g. Vaccination, Dental..." required>
+                            </div>
+
+                            <!-- Date -->
+                            <div class="mb-3">
+                                <label class="fw-bold small text-muted text-uppercase mb-1">Date</label>
+                                <input type="date" name="c_date" class="form-control" min="{{ today }}" required>
+                            </div>
+
+                            <!-- Time -->
+                            <div class="mb-3">
+                                <label class="fw-bold small text-muted text-uppercase mb-1">Time</label>
+                                <input type="time" name="c_time" class="form-control" required>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary fw-bold py-2">
+                                    <i class="bi bi-bell me-1"></i> SET ALARM
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ===== RIGHT: ALARM LIST ===== -->
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold mb-0">
+                            <i class="bi bi-list-ul text-primary me-2"></i>All Alarms
+                            <span class="badge bg-primary ms-2" style="font-size:14px;">{{ alarms|length }}</span>
+                        </h4>
+                    </div>
+
+                    {% if alarms %}
+                    <div class="row g-3">
+                        {% for alarm in alarms %}
+                        <div class="col-12">
+                            <div class="card border-0 shadow-sm" style="border-radius:16px; overflow:hidden;">
+                                <div class="d-flex">
+
+                                    <!-- Status color bar -->
+                                    <div class="flex-shrink-0" style="width:6px; background:
+                                        {% if alarm.c_stat == 'pending' %}#ffc107
+                                        {% elif alarm.c_stat == 'active' %}#0d6efd
+                                        {% elif alarm.c_stat == 'done' %}#198754
+                                        {% elif alarm.c_stat == 'missed' %}#dc3545
+                                        {% elif alarm.c_stat == 'cancelled' %}#6c757d
+                                        {% endif %};"></div>
+
+                                    <div class="card-body px-4 py-3">
+                                        <div class="row align-items-center">
+
+                                            <!-- Info -->
+                                            <div class="col-md-7">
+                                                <div class="d-flex align-items-center gap-3 mb-2">
+                                                    <h6 class="fw-bold mb-0">
+                                                        <i class="bi bi-clipboard2-pulse text-primary me-1"></i>
+                                                        {{ alarm.c_chk }}
+                                                    </h6>
+                                                    <span class="badge rounded-pill
+                                                        {% if alarm.c_stat == 'pending' %}bg-warning text-dark
+                                                        {% elif alarm.c_stat == 'active' %}bg-primary
+                                                        {% elif alarm.c_stat == 'done' %}bg-success
+                                                        {% elif alarm.c_stat == 'missed' %}bg-danger
+                                                        {% elif alarm.c_stat == 'cancelled' %}bg-secondary
+                                                        {% endif %}">
+                                                        {{ alarm.c_stat|upper }}
+                                                    </span>
+                                                </div>
+                                                <div class="text-muted small d-flex flex-wrap gap-3">
+                                                    <span>
+                                                        <i class="bi bi-heart-fill text-danger me-1"></i>
+                                                        {{ alarm.c_pet.p_name }}
+                                                        <span class="text-secondary">({{ alarm.c_pet.p_type }})</span>
+                                                    </span>
+                                                    <span>
+                                                        <i class="bi bi-person-circle me-1"></i>
+                                                        {{ alarm.c_user.r_name }}
+                                                    </span>
+                                                </div>
+                                                <div class="text-muted small mt-1 d-flex gap-3">
+                                                    <span>
+                                                        <i class="bi bi-calendar3 me-1 text-primary"></i>
+                                                        {{ alarm.c_date }}
+                                                    </span>
+                                                    <span>
+                                                        <i class="bi bi-clock me-1 text-primary"></i>
+                                                        {{ alarm.c_time }}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Action Buttons -->
+                                            <div class="col-md-5 mt-3 mt-md-0">
+                                                <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+
+                                                    {% if alarm.c_stat != 'done' and alarm.c_stat != 'cancelled' %}
+                                                    <a href="{% url 'alarm_status' alarm.id 'done' %}"
+                                                        class="btn btn-success btn-sm fw-bold px-3"
+                                                        onclick="return confirm('Mark as DONE?')">
+                                                        <i class="bi bi-check-circle me-1"></i>Done
+                                                    </a>
+                                                    {% endif %}
+
+                                                    {% if alarm.c_stat == 'pending' or alarm.c_stat == 'active' %}
+                                                    <a href="{% url 'alarm_status' alarm.id 'cancelled' %}"
+                                                        class="btn btn-warning btn-sm fw-bold px-3"
+                                                        onclick="return confirm('Cancel this alarm?')">
+                                                        <i class="bi bi-x-circle me-1"></i>Cancel
+                                                    </a>
+                                                    {% endif %}
+
+                                                    <a href="{% url 'delete_alarm' alarm.id %}"
+                                                        class="btn btn-danger btn-sm fw-bold px-3"
+                                                        onclick="return confirm('Delete this alarm permanently?')">
+                                                        <i class="bi bi-trash3 me-1"></i>Delete
+                                                    </a>
+
+                                                </div>
+                                                <div class="text-muted mt-2 text-md-end" style="font-size:11px;">
+                                                    <i class="bi bi-clock-history me-1"></i>
+                                                    {{ alarm.c_cre|date:"d M Y" }}
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-bell-slash" style="font-size:60px; color:#ddd;"></i>
+                        <h5 class="mt-3 text-muted">No Alarms Set Yet</h5>
+                        <p class="text-muted small">Use the form on the left to set a new checkup alarm.</p>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Pet Filter JavaScript -->
+<script>
+    const petData = {
+    {% for u in users %}
+    "{{ u.id }}": [
+        {% for p in pets %}
+    {% if p.p_user.id == u.id %}
+    { "id": "{{ p.id }}", "name": "{{ p.p_name }}", "type": "{{ p.p_type }}" },
+    {% endif %}
+    {% endfor %}
+    ],
+    {% endfor %}
+};
+
+    document.getElementById('userSelect').addEventListener('change', function () {
+        const userId = this.value;
+        const petSelect = document.getElementById('petSelect');
+        petSelect.innerHTML = '<option value="" disabled selected>-- Select Pet --</option>';
+
+        if (petData[userId] && petData[userId].length > 0) {
+            petData[userId].forEach(function (pet) {
+                const opt = document.createElement('option');
+                opt.value = pet.id;
+                opt.textContent = pet.name + ' (' + pet.type + ')';
+                petSelect.appendChild(opt);
+            });
+        } else {
+            petSelect.innerHTML = '<option value="" disabled selected>-- No Pets Found --</option>';
+        }
+    });
+</script>
+
+{% endblock %}

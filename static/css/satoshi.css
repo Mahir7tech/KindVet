@@ -1,0 +1,158 @@
+/**
+* @license
+*
+* Font Family: Satoshi
+* Designed by: Deni Anggara
+* URL: https://www.fontshare.com/fonts/satoshi
+* © 2024 Indian Type Foundry
+*
+* Satoshi Light 
+* Satoshi LightItalic 
+* Satoshi Regular 
+* Satoshi Italic 
+* Satoshi Medium 
+* Satoshi MediumItalic 
+* Satoshi Bold 
+* Satoshi BoldItalic 
+* Satoshi Black 
+* Satoshi BlackItalic 
+* Satoshi Variable (Variable font)
+* Satoshi VariableItalic (Variable font)
+
+*
+*/
+@font-face {
+  font-family: 'Satoshi-Light';
+  src: url('../fonts/satoshi-font/Satoshi-Light.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-Light-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-Light-3.html') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi-LightItalic';
+  src: url('../fonts/satoshi-font/Satoshi-LightItalic.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-LightItalic-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-LightItalic-3.html') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi-Regular';
+  src: url('../fonts/satoshi-font/Satoshi-Regular.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-Regular-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-Regular-3.html') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi-Italic';
+  src: url('../fonts/satoshi-font/Satoshi-Italic.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-Italic-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-Italic-3.html') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi-Medium';
+  src: url('../fonts/satoshi-font/Satoshi-Medium.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-Medium-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-Medium-3.html') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi-MediumItalic';
+  src: url('../fonts/satoshi-font/Satoshi-MediumItalic.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-MediumItalic-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-MediumItalic-3.html') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi-Bold';
+  src: url('../fonts/satoshi-font/Satoshi-Bold.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-Bold-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-Bold-3.html') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi-BoldItalic';
+  src: url('../fonts/satoshi-font/Satoshi-BoldItalic.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-BoldItalic-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-BoldItalic-3.html') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Satoshi-Black';
+  src: url('../fonts/satoshi-font/Satoshi-Black.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-Black-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-Black-3.html') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Satoshi-BlackItalic';
+  src: url('../fonts/satoshi-font/Satoshi-BlackItalic.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-BlackItalic-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-BlackItalic-3.html') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+  font-style: italic;
+}
+
+/**
+* This is a variable font
+* You can control variable axes as shown below:
+* font-variation-settings: wght 900.0;
+*
+* available axes:
+'wght' (range from 300.0 to 900.0
+*/
+@font-face {
+  font-family: 'Satoshi-Variable';
+  src: url('../fonts/satoshi-font/Satoshi-Variable.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-Variable-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-Variable-3.html') format('truetype');
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+/**
+* This is a variable font
+* You can control variable axes as shown below:
+* font-variation-settings: wght 900.0;
+*
+* available axes:
+'wght' (range from 300.0 to 900.0
+*/
+@font-face {
+  font-family: 'Satoshi-VariableItalic';
+  src: url('../fonts/satoshi-font/Satoshi-VariableItalic.html') format('woff2'),
+    url('../fonts/satoshi-font/Satoshi-VariableItalic-2.html') format('woff'),
+    url('../fonts/satoshi-font/Satoshi-VariableItalic-3.html') format('truetype');
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: italic;
+}

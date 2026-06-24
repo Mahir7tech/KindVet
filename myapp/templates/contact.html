@@ -1,0 +1,135 @@
+{% extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+
+<main>
+
+    <!-- page-title-area start -->
+    <div class="page-title-area">
+        <div class="breadcrumb-wrapper" data-background="static/img/page-title/page-title-bg.jpg">
+            <div class="container">
+                <div class="breadcrumb-content text-lg-start text-center">
+                    <h2 class="breadcrumb-title">Contact</h2>
+                    <ul class="breadcumb-menu">
+                        <li><a href="index_4">Home</a></li>
+                        <li><a href="contact">Contact</a></li>
+                    </ul>
+                    <img class="breadcumb-img-shape" src="static/img/page-title/page-title-img.png" alt="Media">
+                </div>
+            </div>
+            <img class="breadcrumb-shape" src="static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </div>
+    <!-- page-title-area end -->
+
+
+    <!-- contact-section end -->
+    <section class="contact-section pt-140 pt-lg-100">
+        <div class="container">
+            <div class="contact-border-wrapper-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="contact-img-box text-lg-start text-center ps-xxl-5 ms-xxl-4">
+                            <div class="title-two mb-40 mt-30 pe-xxl-5">
+                                <h2 class="title">Let’s Contact
+                                    with Us.</h2>
+                            </div>
+                            <div class="text-center">
+                                <img class="img-fluid" src="static/img/shape/shape-20.png" alt="shape">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="contact-form-wrapper-2">
+                            <form class="contact-form form-2" action="contdetails" method="post"
+                                enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="input-wrapper">
+                                    <input type="text" placeholder="Name" name="name" required>
+                                </div>
+                                <div class="input-wrapper">
+                                    <input type="email" placeholder="Email" name="email" required>
+                                </div>
+                                <div class="input-wrapper">
+                                    <input type="text" placeholder="Subject" name="subject" required>
+                                </div>
+                                <div class="input-wrapper message">
+                                    <textarea placeholder="Your Message" name="message" required></textarea>
+                                </div>
+                                <button type="submit" class="submit-btn w-100 text-center">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- contact-section end -->
+
+    <!-- ht-contact-section-info start -->
+    <div class="ht-contact-section-info pt-60">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-xl-4 col-lg-6">
+                    <div class="info-box2">
+                        <div class="icon">
+                            <i class="bi bi-headphones"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-title">Pet Hospital Address</h3>
+                            <address class="mb-0">
+                                20-21, Ground Floor, Amrapali Complex,
+								Near Domino’s Pizza, Vakil Bridge pase,
+								Ambli-Bopal Road junction,
+								Ahmedabad – 380058
+                            </address>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6">
+                    <div class="info-box2 py-4">
+                        <div class="icon">
+                            <i class="bi bi-telephone-x"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-title">Phone Number</h3>
+                            <p>+91 9824626507 </p>
+                            <p>+91 9824626711</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6">
+                    <div class="info-box2">
+                        <div class="icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3 class="info-title">Email Address</h3>
+                            <p>kindvet7@example.com</p>
+                            <p>petcare00@example.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ht-contact-section-info end -->
+
+    <!-- ht-contact-map start -->
+    <div class="ht-contact-map pt-170 pt-lg-75">
+        <div class="container-fluid px-0">
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps?q=Ahmedabad,Gujarat,India&output=embed"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <!-- ht-contact-map end -->
+
+
+</main>
+
+{%endblock%}

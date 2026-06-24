@@ -1,0 +1,79 @@
+{% extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+
+<main>
+
+    <!-- page-title-area start -->
+    <div class="page-title-area">
+        <div class="breadcrumb-wrapper" data-background="../static/img/page-title/page-title-bg.jpg">
+            <div class="container">
+                <div class="breadcrumb-content text-lg-start text-center">
+                    <h2 class="breadcrumb-title">Notes</h2>
+                    <ul class="breadcumb-menu">
+                        <li><a href="/index_4">Home</a></li>
+
+                        <li><a href="/notes">Notes</a></li>
+                    </ul>
+                    <img class="breadcumb-img-shape" src="../static/img/page-title/page-title-img.png" alt="Media">
+                </div>
+            </div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </div>
+    <!-- page-title-area end -->
+
+
+    <!-- contact-section end -->
+    <section class="contact-section pt-140 pt-lg-100">
+        <div class="container">
+            <div class="contact-border-wrapper-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="contact-img-box text-lg-start text-center ps-xxl-5 ms-xxl-4">
+                            <div class="title-two mb-40 mt-30 pe-xxl-5">
+                                <h2 class="title">Create a Notes</h2>
+                            </div>
+                            <div class="text-center">
+                                <img class="img-fluid" src="../static/img/shape/shape-20.png" alt="shape">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="contact-form-wrapper-2">
+                            <form class="contact-form form-2" action="notedata" method="post"
+                                enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="input-wrapper">
+                                    <h4>👨‍⚕️ Doctor Name </h4>
+                                    <input type="text" placeholder="Name" class="input" value="{{ notelog.0.r_name }}"
+                                        name="name" readonly>
+                                </div>
+                                <div class="input-wrapper">
+                                    <input type="file" placeholder="Image" name="Image" required>
+                                </div>
+                                <div class="input-wrapper">
+                                    <input type="text" placeholder="Title" name="Title" required>
+                                </div>
+                                <div class="input-wrapper message">
+                                    <textarea placeholder="Notes" name="Notes" required></textarea>
+                                </div>
+                                <button type="submit" class="submit-btn w-100 text-center">Create Note</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <img class="breadcrumb-shape" src="../static/img/shape/bg-shape-9.png" alt="shape">
+        </div>
+    </section>
+    <!-- contact-section end -->
+
+</main>
+
+{%endblock%}

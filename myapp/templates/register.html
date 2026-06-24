@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KindVet - The New Era of Veterinary Care</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --card: rgba(255, 255, 255, 0.92);
+            --glass: rgba(255, 255, 255, 0.78);
+            --border: rgba(15, 23, 42, 0.08);
+            --accent: #3b82f6;
+            --accent-2: #06b6d4;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --radius: 20px;
+            --radius-sm: 16px;
+            --shadow: 0 25px 50px rgba(15, 23, 42, 0.12);
+            --shadow-lg: 0 35px 70px rgba(15, 23, 42, 0.15);
+            --transition: 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            background:
+                linear-gradient(135deg, rgba(248, 250, 252, 0.95) 10%, rgba(241, 245, 249, 0.9) 10%),
+                url("https://i.pinimg.com/736x/06/48/e0/0648e0aec021a8317c7a3600fe3a9a38.jpg") center/cover fixed;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* ===== DJANGO MESSAGES TOAST ===== */
+        .django-messages {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 300px;
+            max-width: 380px;
+        }
+
+        .django-msg {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            animation: slideInRight 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .django-msg.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+
+        .django-msg.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+
+        .django-msg.warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .django-msg.info {
+            background: #e0f2fe;
+            color: #0c4a6e;
+            border-left: 5px solid #0ea5e9;
+        }
+
+        .django-msg .msg-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .django-msg .msg-text {
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .django-msg .msg-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: inherit;
+            opacity: 0.6;
+            padding: 0;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .django-msg .msg-close:hover {
+            opacity: 1;
+        }
+
+        /* ===== END MESSAGES ===== */
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            animation: fadeInUp 0.6s var(--transition) both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-card {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 0;
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 380px;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.5) 100%),
+                url("https://i.pinimg.com/736x/06/48/e0/0648e0aec021a8317c7a3600fe3a9a38.jpg") center/cover;
+            border-right: 1px solid var(--border);
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            opacity: 0.08;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            font-size: clamp(1.75rem, 5vw, 2.2rem);
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            max-width: 320px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .forms {
+            padding: 48px 40px;
+            display: grid;
+            align-content: start;
+            gap: 28px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: grid;
+            place-items: center;
+            font-size: 26px;
+            box-shadow: 0 12px 28px rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .tab {
+            padding: 18px 22px;
+            text-align: center;
+            cursor: pointer;
+            color: var(--muted);
+            font-weight: 500;
+            transition: all var(--transition);
+            user-select: none;
+        }
+
+        .tab:hover {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--accent);
+        }
+
+        .tab.active {
+            color: var(--accent);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(6, 182, 212, 0.15));
+            font-weight: 600;
+        }
+
+        .form-container {
+            position: relative;
+            height: 720px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        .form {
+            position: absolute;
+            inset: 0;
+            padding: 36px 32px;
+            display: grid;
+            align-content: start;
+            gap: 20px;
+            opacity: 0;
+            transform: translateX(32px) scale(0.97);
+            pointer-events: none;
+            transition: all var(--transition);
+            overflow-y: auto;
+        }
+
+        .form.active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .form h2 {
+            margin: 0 0 4px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .form p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .label {
+            font-size: 0.92rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .input,
+        .select {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+            transition: all var(--transition);
+        }
+
+        .input:focus,
+        .select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            transform: translateY(-2px);
+            background: white;
+        }
+
+        .input::placeholder {
+            color: var(--muted);
+        }
+
+        .image-preview {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: var(--radius-sm);
+            border: 2px dashed var(--border);
+            background: var(--glass);
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+            color: var(--muted);
+            transition: all var(--transition);
+            overflow: hidden;
+        }
+
+        .image-preview.has-image {
+            border-style: solid;
+            border-color: var(--success);
+            font-size: 0;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 24px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.2));
+            color: var(--text);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.25);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(6, 182, 212, 0.3));
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: white;
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn.primary:hover {
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .footnote {
+            color: var(--muted);
+            font-size: 0.88rem;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .footnote a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footnote a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 960px) {
+            .auth-card {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                min-height: 280px;
+            }
+
+            .form-container {
+                height: auto !important;
+            }
+
+            .form {
+                position: relative;
+                transform: none !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                max-height: 80vh;
+            }
+
+            .form:not(.active) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 16px;
+            }
+
+            .forms {
+                padding: 32px 24px;
+            }
+
+            .hero {
+                padding: 32px 24px;
+            }
+
+            .brand-title {
+                font-size: 1.35rem;
+            }
+
+            .form-container {
+                height: 780px !important;
+            }
+
+            .django-messages {
+                top: 16px;
+                right: 16px;
+                min-width: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% load static %}
+
+    <!-- ===== DJANGO MESSAGES TOAST ===== -->
+    {% if messages %}
+    <div class="django-messages" id="djangoMessages">
+        {% for msg in messages %}
+        <div class="django-msg {{ msg.tags }}">
+            <span class="msg-icon">
+                {% if msg.tags == 'success' %}✅
+                {% elif msg.tags == 'error' %}❌
+                {% elif msg.tags == 'warning' %}⚠️
+                {% else %}ℹ️
+                {% endif %}
+            </span>
+            <span class="msg-text">{{ msg }}</span>
+            <button class="msg-close" onclick="this.parentElement.remove()">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <!-- ===== END MESSAGES ===== -->
+
+    <main class="auth-wrapper">
+        <section class="auth-card" aria-label="KindVet Authentication">
+
+            <!-- Hero -->
+            <aside class="hero" aria-hidden="true">
+                <h1 class="hero-title">KindVet</h1>
+                <p class="hero-subtitle">The New Era of Veterinary Care</p>
+            </aside>
+
+            <!-- Forms Panel -->
+            <div class="forms">
+                <div class="brand">
+                    <div class="brand-logo" aria-hidden="true">🐾</div>
+                    <div>
+                        <div class="brand-title">KindVet</div>
+                        <div class="brand-subtitle">The New Era of Veterinary Care</div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs" role="tablist">
+                    <div class="tab" id="loginTab" role="tab" tabindex="0">Login</div>
+                    <div class="tab active" id="registerTab" role="tab" tabindex="0">Register</div>
+                </div>
+
+                <!-- Form Container -->
+                <div class="form-container">
+
+                    <!-- Registration Form -->
+                    <form id="registerForm" class="form active" action="registerdata" method="post"
+                        enctype="multipart/form-data" autocomplete="off" novalidate>
+                        {% csrf_token %}
+                        <h2>Create Account</h2>
+                        <p>Fill your details to get started with KindVet</p>
+
+                        <div class="field">
+                            <label class="label" for="regName">Name * (Max 50 chars)</label>
+                            <input class="input" type="text" id="regName" name="r_name" maxlength="50"
+                                placeholder="Enter your name" required />
+                            <small style="color:var(--muted);font-size:0.8rem;">Max 50 characters allowed</small>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="regIdProof">ID Proof * (Required)</label>
+                            <div class="image-preview" id="imagePreview"><span>🆔</span></div>
+                            <input class="input" type="file" id="regIdProof" name="r_idp" accept="image/*" required />
+                            <small style="color:var(--muted);font-size:0.8rem;">Upload valid ID proof (Government ID
+                                preferred)</small>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="regRole">Role *</label>
+                            <select class="select" id="regRole" name="r_role" required>
+                                <option value="">Select Role</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="user">User</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="regEmail">Email Address *</label>
+                            <input class="input" type="email" id="regEmail" name="r_email"
+                                placeholder="your.email@example.com" required />
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="regContact">Contact * (10 digits)</label>
+                            <input class="input" type="tel" id="regContact" name="r_cont" maxlength="10"
+                                placeholder="9876543210" pattern="[0-9]{10}" required />
+                            <small style="color:var(--muted);font-size:0.8rem;">Enter exactly 10 digits</small>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="regPassword">Password *</label>
+                            <input class="input" type="password" id="regPassword" name="r_pass"
+                                placeholder="Minimum 6 characters" minlength="6" required />
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="regConfirm">Confirm Password *</label>
+                            <input class="input" type="password" id="regConfirm" placeholder="Re-enter password"
+                                minlength="6" required />
+                        </div>
+
+                        <button type="submit" class="btn primary" id="registerBtn">Create Account</button>
+                        <button type="button" class="btn" id="clearBtn">Clear Form</button>
+                        <div class="footnote">
+                            Already have account? <a href="#" id="toLoginLink">Sign in here</a>
+                        </div>
+                    </form>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="form" action="logindata" method="post" enctype="multipart/form-data"
+                        autocomplete="off" novalidate>
+                        {% csrf_token %}
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your KindVet account</p>
+
+                        <div class="field">
+                            <label class="label" for="loginEmail">Email Address *</label>
+                            <input class="input" type="email" id="loginEmail" name="loginEmail"
+                                placeholder="your.email@example.com" required />
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="loginPassword">Password *</label>
+                            <input class="input" type="password" id="loginPassword" name="loginPassword"
+                                placeholder="Enter your password" required />
+                        </div>
+
+                        <button type="submit" class="btn primary">Sign In to KindVet</button>
+                        <div class="footnote">
+                            New user? <a href="#" id="toRegisterLink">Create account</a><br><br>
+                            <u><a href="/forgot_password" >Forgot Password</a></u>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const loginTab = document.getElementById("loginTab");
+            const registerTab = document.getElementById("registerTab");
+            const registerForm = document.getElementById("registerForm");
+            const loginForm = document.getElementById("loginForm");
+            const toLoginLink = document.getElementById("toLoginLink");
+            const toRegisterLink = document.getElementById("toRegisterLink");
+            const regPassword = document.getElementById("regPassword");
+            const regConfirm = document.getElementById("regConfirm");
+            const idInput = document.getElementById("regIdProof");
+            const imagePreview = document.getElementById("imagePreview");
+            const clearBtn = document.getElementById("clearBtn");
+
+            /* ===== TAB SWITCH ===== */
+            function showLogin() {
+                loginTab.classList.add("active");
+                registerTab.classList.remove("active");
+                loginForm.classList.add("active");
+                registerForm.classList.remove("active");
+            }
+
+            function showRegister() {
+                registerTab.classList.add("active");
+                loginTab.classList.remove("active");
+                registerForm.classList.add("active");
+                loginForm.classList.remove("active");
+            }
+
+            loginTab.addEventListener("click", showLogin);
+            registerTab.addEventListener("click", showRegister);
+            toLoginLink.addEventListener("click", function (e) { e.preventDefault(); showLogin(); });
+            toRegisterLink.addEventListener("click", function (e) { e.preventDefault(); showRegister(); });
+
+            /* ===== IMAGE PREVIEW ===== */
+            idInput.addEventListener("change", function () {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        imagePreview.innerHTML = `<img src="${e.target.result}">`;
+                        imagePreview.classList.add("has-image");
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            /* ===== LIVE INPUT CONTROL ===== */
+            document.getElementById("regContact").addEventListener("input", function () {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+
+            document.getElementById("regName").addEventListener("input", function () {
+                this.value = this.value.replace(/[^A-Za-z\s]/g, '');
+            });
+
+            /* ===== REGISTER VALIDATION (ALL ERRORS TOGETHER) ===== */
+            registerForm.addEventListener("submit", function (e) {
+
+                let errors = [];
+
+                const name = document.getElementById("regName").value.trim();
+                const email = document.getElementById("regEmail").value.trim();
+                const contact = document.getElementById("regContact").value.trim();
+                const role = document.getElementById("regRole").value;
+                const file = idInput.files[0];
+
+                // Name
+                if (name.length < 3 || name.length > 50) {
+                    errors.push("Name must be 3 to 50 characters");
+                }
+                if (!/^[A-Za-z\s]+$/.test(name)) {
+                    errors.push("Name should contain only letters");
+                }
+
+                // Email
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    errors.push("Enter valid email address");
+                }
+
+                // Contact
+                if (!/^[0-9]{10}$/.test(contact)) {
+                    errors.push("Contact must be exactly 10 digits");
+                }
+
+                // Role
+                if (role === "") {
+                    errors.push("Please select a role");
+                }
+
+                // Password
+                if (regPassword.value.length < 6) {
+                    errors.push("Password must be at least 6 characters");
+                }
+
+                if (regPassword.value !== regConfirm.value) {
+                    errors.push("Password and Confirm Password do not match");
+                }
+
+                // File
+                if (!file) {
+                    errors.push("ID Proof is required");
+                } else {
+                    const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+                    if (!allowedTypes.includes(file.type)) {
+                        errors.push("Only JPG, JPEG, PNG files allowed");
+                    }
+                    if (file.size > 2 * 1024 * 1024) {
+                        errors.push("File size must be less than 2MB");
+                    }
+                }
+
+                // SHOW ERRORS
+                if (errors.length > 0) {
+                    e.preventDefault();
+
+                    errors.forEach((err, index) => {
+                        setTimeout(() => {
+                            showToast(err, "error");
+                        }, index * 400);
+                    });
+
+                    return;
+                }
+            });
+
+            /* ===== LOGIN VALIDATION ===== */
+            loginForm.addEventListener("submit", function (e) {
+
+                let errors = [];
+
+                const email = document.getElementById("loginEmail").value.trim();
+                const password = document.getElementById("loginPassword").value.trim();
+
+                if (email === "") {
+                    errors.push("Email is required");
+                }
+
+                if (password === "") {
+                    errors.push("Password is required");
+                }
+
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email && !emailPattern.test(email)) {
+                    errors.push("Enter valid email address");
+                }
+
+                if (errors.length > 0) {
+                    e.preventDefault();
+
+                    errors.forEach((err, index) => {
+                        setTimeout(() => {
+                            showToast(err, "error");
+                        }, index * 400);
+                    });
+
+                    return;
+                }
+            });
+
+            /* ===== CLEAR FORM ===== */
+            clearBtn.addEventListener("click", function () {
+                registerForm.reset();
+                imagePreview.innerHTML = '<span>🆔</span>';
+                imagePreview.classList.remove("has-image");
+            });
+
+            /* ===== AUTO HIDE DJANGO MESSAGES ===== */
+            setTimeout(function () {
+                const msgs = document.getElementById("djangoMessages");
+                if (msgs) {
+                    msgs.querySelectorAll('.django-msg').forEach(function (el) {
+                        el.style.transition = 'opacity 0.5s';
+                        el.style.opacity = '0';
+                        setTimeout(() => el.remove(), 500);
+                    });
+                }
+            }, 4000);
+
+            /* ===== TOAST FUNCTION ===== */
+            function showToast(msg, type) {
+                let container = document.getElementById("djangoMessages");
+                if (!container) {
+                    container = document.createElement('div');
+                    container.id = "djangoMessages";
+                    container.className = "django-messages";
+                    document.body.appendChild(container);
+                }
+                const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+                const el = document.createElement('div');
+                el.className = `django-msg ${type}`;
+                el.innerHTML = `
+            <span class="msg-icon">${icons[type] || 'ℹ️'}</span>
+            <span class="msg-text">${msg}</span>
+            <button class="msg-close" onclick="this.parentElement.remove()">✕</button>
+        `;
+                container.appendChild(el);
+
+                setTimeout(() => {
+                    el.style.transition = 'opacity 0.5s';
+                    el.style.opacity = '0';
+                    setTimeout(() => el.remove(), 500);
+                }, 4000);
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+{% extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+
+<main>
+
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+
+        .terms-hero {
+            background: linear-gradient(120deg, #4f46e5, #06b6d4);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .terms-hero h1 {
+            font-size: 55px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .terms-hero p {
+            font-size: 22px;
+            opacity: .9;
+        }
+
+        .terms-wrapper {
+            padding: 80px 0;
+            background: #f1f5f9;
+        }
+
+        .terms-layout {
+            display: flex;
+            gap: 40px;
+        }
+
+        .terms-nav {
+            width: 260px;
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        .terms-nav a {
+            display: block;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            font-size: 18px;
+            text-decoration: none;
+            color: #333;
+            transition: .3s;
+        }
+
+        .terms-nav a:hover {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .terms-content {
+            flex: 1;
+        }
+
+        .term-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            transition: .3s;
+        }
+
+        .term-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .term-section h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .term-section p {
+            font-size: 19px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            width: 0%;
+            z-index: 9999;
+        }
+
+        @media(max-width:992px) {
+            .terms-layout {
+                flex-direction: column;
+            }
+
+            .terms-nav {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <section class="terms-hero">
+        <h1>Terms & Conditions</h1>
+        <p>Please read our policies carefully before using services 🐾</p>
+    </section>
+
+    <section class="terms-wrapper">
+        <div class="container">
+            <div class="terms-layout">
+
+                <div class="terms-nav">
+                    <a href="#t1">Acceptance</a>
+                    <a href="#t2">Services</a>
+                    <a href="#t3">User Duties</a>
+                    <a href="#t4">Appointments</a>
+                    <a href="#t5">Medical Disclaimer</a>
+                    <a href="#t6">Privacy</a>
+                    <a href="#t7">Liability</a>
+                </div>
+
+                <div class="terms-content">
+
+                    <div class="term-section" id="t1">
+                        <h3>🐾 Acceptance of Terms</h3>
+                        <p>By accessing this website you agree to follow all policies and legal conditions mentioned
+                            here.
+                        </p>
+                    </div>
+
+                    <div class="term-section" id="t2">
+                        <h3>💊 Services Provided</h3>
+                        <p>We provide pet health guidance, doctor booking facility and informative pet care content.</p>
+                    </div>
+
+                    <div class="term-section" id="t3">
+                        <h3>👤 User Responsibilities</h3>
+                        <p>Users must provide correct details and must not perform harmful or illegal activities.</p>
+                    </div>
+
+                    <div class="term-section" id="t4">
+                        <h3>📅 Appointment Policy</h3>
+                        <p>Appointments are based on doctor availability and users must arrive on time.</p>
+                    </div>
+
+                    <div class="term-section" id="t5">
+                        <h3>⚕️ Medical Disclaimer</h3>
+                        <p>This website is only for information and does not replace professional veterinary
+                            consultation.
+                        </p>
+                    </div>
+
+                    <div class="term-section" id="t6">
+                        <h3>🔒 Privacy Policy</h3>
+                        <p>User data is stored securely and will not be shared without permission.</p>
+                    </div>
+
+                    <div class="term-section" id="t7">
+                        <h3>⚠️ Limitation of Liability</h3>
+                        <p>We are not responsible for any loss caused by use of this platform.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.onscroll = function () {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        }
+    </script>
+
+
+</main>
+
+{%endblock%}

@@ -1,0 +1,536 @@
+{% extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+
+<main>
+
+    <!-- theme-banner-four start -->
+    <section class="theme-banner-four">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-lg-7 ps-xxl-0">
+                    <div class="hero-content">
+                        <h1 class="main-title wow fadeInUp">Offering <span
+                                class="title-shape d-none d-xl-inline-block"><img
+                                    src="../static/img/hero/hero-shape-1.png" alt="hero shape"></span> Love &
+                            Quality Care
+                            for Pets.</h1>
+                        <p class="wow fadeInUp" data-wow-delay="0.1s">Offering exceptional love, attention, and
+                            expert care to keep your pets comfortable, healthy, and thriving..</p>
+                        <div class="d-md-flex align-items-center wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="hero-btn-1 me-md-4 mb-md-0 mb-4">
+                                <a href="/about" class="ht-btn bstyle">Get in touch</a>
+                            </div>
+                            {% if request.session.log_id %}
+                            {% if request.session.log_role == "user" %}
+                            <div class="hero-btn-2 d-none d-xl-inline-block">
+                                <a href="/docappoint" class="ht-btn bstyle-2">Make appointment <span
+                                        class="btn-icon"><img src="../static/img/icon/arrow-5.svg"
+                                            alt="arrow"></span></a>
+                            </div>
+                            {% elif request.session.log_role == "doctor" %}
+                            <div class="hero-btn-2 d-none d-xl-inline-block">
+                                <a href="doctor_appointments" class="ht-btn bstyle-2">View appointment <span
+                                        class="btn-icon"><img src="../static/img/icon/arrow-5.svg"
+                                            alt="arrow"></span></a>
+                            </div>
+                            {%endif%}
+                            {%else%}
+                            <div class="hero-btn-2 d-none d-xl-inline-block">
+                                <a href="/#" class="ht-btn bstyle-2">Appointment <span class="btn-icon">
+                                    <img src="../static/img/icon/arrow-5.svg" alt="arrow"></span></a>
+                            </div>
+                            {%endif%}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-img row gx-40 row-cols-md-2 align-items-center">
+                        <div class="col">
+                            <div class="hero-img-1">
+                                <img src="../static/img/hero/hero-img-6.jpg" alt="hero">
+                            </div>
+                            <div class="hero-video">
+                                <img class="bg-shape" src="../static/img/hero/hero-sticker-3.jpg" alt="hero">
+<!--                                <a href="#" class="popup-video">-->
+<!--                                    <span class="play-icon"><i class="bi bi-play-fill"></i></span>-->
+<!--                                </a>-->
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="hero-img-2">
+                                <img src="../static/img/hero/hero-img-7.jpg" alt="hero">
+                            </div>
+                            <div class="hero-img-3">
+                                <img src="../static/img/hero/hero-img-8.jpg" alt="hero">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><!-- .container -->
+        <img class="bottom-animal position-absolute z-1 d-none d-xl-inline-block" src="../static/img/media/media-35.png"
+            alt="dog">
+    </section>
+    <!-- theme-banner-four end -->
+
+    <!-- feature-section start -->
+    <div class="feature-section position-relative z-2">
+        <div class="feature-bg-3">
+            <div class="container-fluid">
+                <div class="row gx-60 align-items-center justify-content-center">
+                    <div class="col-lg-4">
+                        <div class="feature-wrap-3 wow fadeInUp">
+                            <div class="icon">
+                                <img src="../static/img/icon/icon-1.svg" alt="icon">
+                            </div>
+                            <h4 class="feature-title"><a href="/docappoint">Pet Health Care</a>
+                            </h4>
+                            <p class="description">Give your pets the care they deserve with expert veterinary support, regular checkups, and trusted medical guidance.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="feature-wrap-3 border-wrap wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="icon">
+                                <img src="../static/img/icon/icon-2.svg" alt="icon">
+                            </div>
+                            <h4 class="feature-title"><a href="/docappoint">Smart Dog Training</a>
+                            </h4>
+                            <p class="description">Train your dog with modern techniques that improve behavior, build discipline, and strengthen your bond.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="feature-wrap-3 wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="icon">
+                                <img src="../static/img/icon/icon-3.svg" alt="icon">
+                            </div>
+                            <h4 class="feature-title"><a href="/docappoint">Trusted Pet Sitting</a>
+                            </h4>
+                            <p class="description">Reliable and loving care for your pets when you're away, ensuring comfort, safety, and happiness.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- feature-section end -->
+
+    <!-- about-section start -->
+    <section class="about-section pt-140 pb-25 pt-lg-120 pb-lg-15">
+        <div class="container">
+            <div class="row justify-content-between">
+                <div class="col-lg-6">
+                    <div class="img-wrapper-six mb-45">
+                        <div class="main-img-1">
+                            <img class="img-fluid" src="../static/img/media/media-36.jpg" alt="media">
+                        </div>
+                        <div class="main-img-2 d-none d-md-inline-block">
+                            <img src="../static/img/media/media-37.jpg" alt="media">
+                        </div>
+                        <div class="float-content-4 position-absolute z-2 d-none d-md-inline-flex">
+                            <div class="float-media">
+                                <img src="../static/img/media/media-38.jpg" alt="media">
+                            </div>
+                            <h4 class="float-title">24 Support<br />
+                                for Virtual Clinic</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="title-two ps-xxl-5 ms-xxl-4 mb-45">
+                        <h2 class="title">We love Delivering Best pet care.</h2>
+                        <p class="mb-55">Your pets’ happiness and well-being are at the heart of everything we
+                            do, with love and care they can trust.</p>
+                        <div class="feature-list-two">
+                            <span class="icon"><i class="bi bi-check-lg"></i></span> <span class="feature-title">More
+                                than 20 years of proven experience.</span>
+                        </div>
+                        <div class="feature-list-two">
+                            <span class="icon"><i class="bi bi-check-lg"></i></span> <span
+                                class="feature-title">Customized attention and care</span>
+                        </div>
+                        <div class="feature-list-two pb-4">
+                            <span class="icon"><i class="bi bi-check-lg"></i></span> <span class="feature-title">20
+                                expert vets available and ready to assist.</span>
+                        </div>
+                        <a href="/about" class="ht-btn style-18 mt-1">About Us</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- about-section end -->
+
+    <!-- service-section start -->
+    <section class="service-section pt-70 pt-lg-60 pb-105 pb-lg-25">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 wow fadeInLeft">
+                    <div class="title-two mb-40">
+                        <h2 class="title">Trusted Pet Care</h2>
+                        <p class="mb-60 pe-xxl-5">Your pets’ happiness and well-being are at the heart
+                            with love and care.</p>
+                        <a class="ht-btn style-18" href="/Notesread">See all Pet Care Tips</a>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="service-slider-4">
+                        <div class="ht-carousel" data-slide-show="3" data-xl-slide-show="2" data-ml-slide-show="2"
+                            data-lg-slide-show="2" data-md-slide-show="2" data-xs-slide-show="1">
+                            <div class="service-item">
+                                <div class="service-wrap-4">
+                                    <div class="icon">
+                                        <img class="front-icon" src="../static/img/icon/icon-12.svg" alt="icon">
+                                    </div>
+                                    <div class="service-number">1</div>
+                                    <h4 class="service-title"><a href="/Notesread">Pet Care</a>
+                                    </h4>
+                                    <p class="description">Pets need a balanced diet to stay healthy. Always provide
+                                        high-quality food suitable for your pet’s age, size, and breed. Fresh water
+                                        should be available at all times.</p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-wrap-4 sw-bg-2">
+                                    <div class="icon">
+                                        <img class="front-icon" src="../static/img/icon/icon-13.svg" alt="icon">
+                                    </div>
+                                    <div class="service-number">2</div>
+                                    <h4 class="service-title"><a href="/Notesread">Pet Care</a>
+                                    </h4>
+                                    <p class="description">Take your pet for regular health checkups to a veterinarian.
+                                        Vaccinations, parasite control, and early diagnosis help prevent serious
+                                        diseases.</p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-wrap-4 sw-bg-3">
+                                    <div class="icon">
+                                        <img class="front-icon" src="../static/img/icon/icon-14.svg" alt="icon">
+                                    </div>
+                                    <div class="service-number">3</div>
+                                    <h4 class="service-title"><a href="/Notesread">Pet Care</a>
+                                    </h4>
+                                    <p class="description">Keep your pet clean by regular bathing, grooming, and
+                                        brushing. Also maintain a clean living area to prevent infections and bad odor.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-wrap-4">
+                                    <div class="icon">
+                                        <img class="front-icon" src="../static/img/icon/icon-12.svg" alt="icon">
+                                    </div>
+                                    <div class="service-number">4</div>
+                                    <h4 class="service-title"><a href="/Notesread">Pet Care</a>
+                                    </h4>
+                                    <p class="description">Pets need daily exercise to stay fit and active. Playing with
+                                        toys, walking, and training help improve both physical and mental health.</p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-wrap-4 sw-bg-2">
+                                    <div class="icon">
+                                        <img class="front-icon" src="../static/img/icon/icon-13.svg" alt="icon">
+                                    </div>
+                                    <div class="service-number">5</div>
+                                    <h4 class="service-title"><a href="/Notesread">Pet Care</a>
+                                    </h4>
+                                    <p class="description">Training is important for good behavior. Teach basic commands
+                                        like sit, stay, and come. It helps in better communication and control.</p>
+                                </div>
+                            </div>
+                            <div class="service-item">
+                                <div class="service-wrap-4 sw-bg-3">
+                                    <div class="icon">
+                                        <img class="front-icon" src="../static/img/icon/icon-14.svg" alt="icon">
+                                    </div>
+                                    <div class="service-number">6</div>
+                                    <h4 class="service-title"><a href="/Notesread">Pet Care</a>
+                                    </h4>
+                                    <p class="description">Always keep your pet in a safe environment. Remove harmful
+                                        objects, toxic plants, and dangerous items to avoid accidents or injuries.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- service-section end -->
+
+
+    <!-- why-chose-section start -->
+    <section class="why-chose-section pt-140 pt-lg-60 pb-45 pb-lg-15">
+        <div class="container">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-lg-6">
+                    <div class="title-two mb-40 pe-xxl-5 me-xxl-5">
+                        <h2 class="title">Why trust KindVet
+                            for pets</h2>
+                        <p>KindVet guarantees a safe and loving environment, ensuring your
+                            pet thrives under expert care.</p>
+                    </div>
+                    <div class="feature-list-three mb-50">
+                        <span class="icon">01. </span>
+                        <span class="feature-title">Exciting pet activities, indoors and outdoors.</span>
+                    </div>
+                    <div class="feature-list-three mb-50">
+                        <span class="icon">02. </span>
+                        <span class="feature-title">Skilled professionals on our team.</span>
+                    </div>
+                    <div class="feature-list-three mb-40">
+                        <span class="icon">03. </span>
+                        <span class="feature-title">Support available anytime, day or night.</span>
+                    </div>
+                </div>
+                <div class="col-xxl-5 col-lg-6">
+                    <div class="img-wrapper-seven text-lg-end text-center mb-45">
+                        <div class="main-img-1">
+                            <img class="img-fluid" src="../static/img/media/media-36.jpg" alt="media">
+                        </div>
+                        <div class="main-img-2 d-none d-xl-inline-block">
+                            <img src="../static/img/media/media-37.jpg" alt="media">
+                        </div>
+                        <div class="main-img-3 d-none d-md-inline-block">
+                            <img src="../static/img/shape/shape-26.png" alt="shape">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row row-cols-lg-4 row-cols-md-2 row-cols-1 align-items-center justify-content-between">
+    </section>
+    <!-- why-chose-section end -->
+
+    <!-- portfolio-section start -->
+    <section class="portfolio-section position-relative z-1 pt-70 pb-120 pt-lg-60 pb-lg-60">
+        <div class="bottom-bg-color theme-bg"></div>
+        <div class="container">
+            <div class="d-md-flex align-items-center justify-content-between text-center mb-40">
+                <div class="title-two mb-30">
+                    <h2 class="title wow fadeInLeft">Our Portrait</h2>
+                </div>
+                <div class="right-btn mb-30">
+                    <div class="arrow-style-4 d-flex align-items-center justify-content-center justify-content-md-end">
+                        <button data-slick-prev="#portfolio-nav-2" class="slick-prev slick-arrow mr-15">
+                            <img src="../static/img/icon/arrow-left-1.svg" alt="arrow">
+                        </button>
+                        <button data-slick-next="#portfolio-nav-2" class="slick-next slick-arrow">
+                            <img src="../static/img/icon/arrow-right-1.svg" alt="arrow">
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="portfolio-nav-2" class="row align-items-center ht-carousel" data-slide-show="3"
+                data-ml-slide-show="3" data-lg-slide-show="3" data-md-slide-show="2" data-xs-slide-show="1"
+                data-center-mode="true">
+                <div class="col-lg-4">
+                    <div class="portfolio-wrap-2">
+                        <div class="portfolio-thumb">
+                            <img src="../static/img/gallery/img-11.jpg" alt="portfolio">
+                        </div>
+                        <div class="content">
+                            <a href="/docappoint" class="pf-tag">Pet Care</a>
+                            <h3 class="pf-title"><a href="/docappoint">Premium Puppy Care</a>
+                            </h3>
+                            <a href="/docappoint" class="more-btn"><img src="../static/img/icon/arrow-9.svg"
+                                    alt="arrow"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="portfolio-wrap-2">
+                        <div class="portfolio-thumb">
+                            <img src="../static/img/gallery/img-12.jpg" alt="portfolio">
+                        </div>
+                        <div class="content">
+                            <a href="/docappoint" class="pf-tag">Pet Care</a>
+                            <h3 class="pf-title"><a href="/docappoint">Animal care workshop</a>
+                            </h3>
+                            <a href="/docappoint" class="more-btn"><img src="../static/img/icon/arrow-9.svg"
+                                    alt="arrow"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="portfolio-wrap-2">
+                        <div class="portfolio-thumb">
+                            <img src="../static/img/gallery/img-13.jpg" alt="portfolio">
+                        </div>
+                        <div class="content">
+                            <a href="/docappoint" class="pf-tag">Dog Care</a>
+                            <h3 class="pf-title"><a href="/docappoint">Premium Puppy Care</a>
+                            </h3>
+                            <a href="/docappoint" class="more-btn"><img src="../static/img/icon/arrow-9.svg"
+                                    alt="arrow"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="portfolio-wrap-2">
+                        <div class="portfolio-thumb">
+                            <img src="../static/img/gallery/img-11.jpg" alt="portfolio">
+                        </div>
+                        <div class="content">
+                            <a href="/docappoint" class="pf-tag">Pet Care</a>
+                            <h3 class="pf-title"><a href="/docappoint">Premium Puppy Care</a>
+                            </h3>
+                            <a href="/docappoint" class="more-btn"><img src="../static/img/icon/arrow-9.svg"
+                                    alt="arrow"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="portfolio-wrap-2">
+                        <div class="portfolio-thumb">
+                            <img src="../static/img/gallery/img-12.jpg" alt="portfolio">
+                        </div>
+                        <div class="content">
+                            <a href="docappoint" class="pf-tag">Pet Care</a>
+                            <h3 class="pf-title"><a href="docappoint">Animal care workshop</a>
+                            </h3>
+                            <a href="docappoint" class="more-btn"><img src="../static/img/icon/arrow-9.svg"
+                                    alt="arrow"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="portfolio-wrap-2">
+                        <div class="portfolio-thumb">
+                            <img src="../static/img/gallery/img-13.jpg" alt="portfolio">
+                        </div>
+                        <div class="content">
+                            <a href="/docappoint" class="pf-tag">Dog Care</a>
+                            <h3 class="pf-title"><a href="/docappoint">Premium Puppy Care</a>
+                            </h3>
+                            <a href="/docappoint" class="more-btn"><img src="../static/img/icon/arrow-9.svg"
+                                    alt="arrow"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- portfolio-section end -->
+
+    <!-- faq-section start -->
+    <section class="faq-section pt-140 pb-95 pt-lg-60 pb-lg-15">
+        <div class="container">
+            <div class="title-two mb-70">
+                <h2 class="title text-center wow fadeInUp">Frequently Asked Question</h2>
+            </div>
+            <div class="faq-que-list faq-style-2 mb-30 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="accordion accordion-one row" id="accordion2">
+                    <div class="col-lg-6">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading2s">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse2s" aria-expanded="false" aria-controls="collapse2s">
+                                    How often should I feed my pet?
+                                </button>
+                            </h2>
+                            <div id="collapse2s" class="accordion-collapse collapse" aria-labelledby="heading2s"
+                                data-bs-parent="#accordion2">
+                                <div class="accordion-body">
+                                    <p>It depends on the pet’s age and type. Most adult pets should be fed 1–2 times a
+                                        day, while puppies and kittens may need more frequent meals.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo2s">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwos" aria-expanded="false" aria-controls="collapseTwos">
+                                    How often should I take my pet to the vet?
+                                </button>
+                            </h2>
+                            <div id="collapseTwos" class="accordion-collapse collapse" aria-labelledby="headingTwo2s"
+                                data-bs-parent="#accordion2">
+                                <div class="accordion-body">
+                                    <p>Pets should have a checkup at least once a year. Young or older pets may need
+                                        more frequent visits.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThrees">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThrees" aria-expanded="false"
+                                    aria-controls="collapseThrees">
+                                    How can I keep my pet healthy?
+                                </button>
+                            </h2>
+                            <div id="collapseThrees" class="accordion-collapse collapse" aria-labelledby="headingThrees"
+                                data-bs-parent="#accordion2">
+                                <div class="accordion-body">
+                                    <p>Provide proper nutrition, regular exercise, clean water, and routine veterinary
+                                        care.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFours">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFours" aria-expanded="false" aria-controls="collapseFours">
+                                    Why is vaccination important for pets?
+                                </button>
+                            </h2>
+                            <div id="collapseFours" class="accordion-collapse collapse" aria-labelledby="headingFours"
+                                data-bs-parent="#accordion2">
+                                <div class="accordion-body">
+                                    <p>Vaccination protects pets from serious and contagious diseases and helps them
+                                        live longer, healthier lives.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFives">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFives" aria-expanded="false" aria-controls="collapseFives">
+                                    How much exercise does a pet need?
+                                </button>
+                            </h2>
+                            <div id="collapseFives" class="accordion-collapse collapse" aria-labelledby="headingFives"
+                                data-bs-parent="#accordion2">
+                                <div class="accordion-body">
+                                    <p>Pets need daily exercise, such as walks or playtime, depending on their breed and
+                                        energy level.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSixes">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSixes" aria-expanded="false" aria-controls="collapseSixes">
+                                    What should I do if my pet is not eating?
+                                </button>
+                            </h2>
+                            <div id="collapseSixes" class="accordion-collapse collapse" aria-labelledby="headingSixes"
+                                data-bs-parent="#accordion2">
+                                <div class="accordion-body">
+                                    <p>If your pet refuses food for more than 24 hours, consult a veterinarian as it may
+                                        indicate a health problem.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row text-center wow fadeInUp" data-wow-delay="0.1s">
+                <a href="/faq" class="ht-btn style-12 w-auto m-auto">see all Care</a>
+            </div>
+        </div>
+    </section>
+    <!-- faq-section end -->
+
+
+</main>
+
+{%endblock%}

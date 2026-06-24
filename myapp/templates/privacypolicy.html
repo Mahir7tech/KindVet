@@ -1,0 +1,98 @@
+{% extends 'base.html'%}
+{%load static%}
+{%block main%}
+
+
+<style>
+    .privacy-hero {
+        background: linear-gradient(120deg, #0ea5e9, #22c55e);
+        padding: 100px 0;
+        text-align: center;
+        color: white;
+    }
+
+    .privacy-hero h1 {
+        font-size: 52px;
+        font-weight: 800;
+    }
+
+    .privacy-hero p {
+        font-size: 22px;
+        opacity: .9;
+    }
+
+    .privacy-area {
+        background: #f1f5f9;
+        padding: 80px 0;
+    }
+
+    .privacy-card {
+        background: white;
+        padding: 45px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+        transition: .3s;
+    }
+
+    .privacy-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .privacy-card h3 {
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .privacy-card p {
+        font-size: 19px;
+        color: #555;
+        line-height: 1.8;
+    }
+</style>
+
+<section class="privacy-hero">
+    <h1>Privacy Policy 🔒</h1>
+    <p>Your pet data and personal information are safe with us</p>
+</section>
+
+<section class="privacy-area">
+    <div class="container">
+
+        <div class="privacy-card">
+            <h3>📌 Information We Collect</h3>
+            <p>We collect user name, contact details, pet information and appointment data to provide better services.
+            </p>
+        </div>
+
+        <div class="privacy-card">
+            <h3>💾 Data Usage</h3>
+            <p>The collected information is used only for appointment booking, pet health management and improving user
+                experience.</p>
+        </div>
+
+        <div class="privacy-card">
+            <h3>🔐 Data Security</h3>
+            <p>We use secure systems and database protection methods to keep user information safe.</p>
+        </div>
+
+        <div class="privacy-card">
+            <h3>🤝 Third Party Sharing</h3>
+            <p>We do not share your personal information with third parties without your consent.</p>
+        </div>
+
+        <div class="privacy-card">
+            <h3>🍪 Cookies</h3>
+            <p>Website may use cookies to improve performance and user experience.</p>
+        </div>
+
+        <div class="privacy-card">
+            <h3>🔄 Policy Updates</h3>
+            <p>Privacy policy may be updated anytime and users are advised to review it regularly.</p>
+        </div>
+
+    </div>
+</section>
+
+
+{%endblock%}
